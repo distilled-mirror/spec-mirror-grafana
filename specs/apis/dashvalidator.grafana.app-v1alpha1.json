@@ -1,0 +1,191 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "dashvalidator.grafana.app/v1alpha1",
+    "version": "13.4.0"
+  },
+  "paths": {
+    "/apis/dashvalidator.grafana.app/v1alpha1/namespaces/{namespace}/check": {
+      "post": {
+        "operationId": "createCheck",
+        "requestBody": {
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.github.grafana.grafana.apps.dashvalidator.pkg.apis.dashvalidator.v1alpha1.CreateCheckResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "namespace",
+          "in": "path",
+          "description": "object name and auth scope, such as for teams and projects",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "uniqueItems": true
+          }
+        }
+      ]
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.github.grafana.grafana.apps.dashvalidator.pkg.apis.dashvalidator.v1alpha1.CreateCheckRequestBody": {
+        "type": "object",
+        "required": [
+          "dashboardJson",
+          "datasourceMappings"
+        ],
+        "properties": {
+          "dashboardJson": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "datasourceMappings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "uid",
+                "type"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "com.github.grafana.grafana.apps.dashvalidator.pkg.apis.dashvalidator.v1alpha1.CreateCheckResponse": {
+        "type": "object",
+        "required": [
+          "compatibilityScore",
+          "datasourceResults",
+          "apiVersion",
+          "kind"
+        ],
+        "properties": {
+          "apiVersion": {
+            "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+            "type": "string"
+          },
+          "compatibilityScore": {
+            "type": "number"
+          },
+          "datasourceResults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "uid",
+                "type",
+                "totalQueries",
+                "checkedQueries",
+                "totalMetrics",
+                "foundMetrics",
+                "missingMetrics",
+                "queryBreakdown",
+                "compatibilityScore"
+              ],
+              "properties": {
+                "checkedQueries": {
+                  "type": "integer"
+                },
+                "compatibilityScore": {
+                  "type": "number"
+                },
+                "foundMetrics": {
+                  "type": "integer"
+                },
+                "missingMetrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "queryBreakdown": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "panelTitle",
+                      "panelID",
+                      "queryRefId",
+                      "totalMetrics",
+                      "foundMetrics",
+                      "missingMetrics",
+                      "compatibilityScore"
+                    ],
+                    "properties": {
+                      "compatibilityScore": {
+                        "type": "number"
+                      },
+                      "foundMetrics": {
+                        "type": "integer"
+                      },
+                      "missingMetrics": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "panelID": {
+                        "type": "integer"
+                      },
+                      "panelTitle": {
+                        "type": "string"
+                      },
+                      "queryRefId": {
+                        "type": "string"
+                      },
+                      "totalMetrics": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "totalMetrics": {
+                  "type": "integer"
+                },
+                "totalQueries": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "kind": {
+            "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
