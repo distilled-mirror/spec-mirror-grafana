@@ -3,7 +3,7 @@
   "info": {
     "description": "Grafana dashboards as resources",
     "title": "dashboard.grafana.app/v2beta1",
-    "version": "13.4.0"
+    "version": "13.4.1"
   },
   "paths": {
     "/apis/dashboard.grafana.app/v2beta1/": {

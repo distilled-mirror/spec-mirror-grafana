@@ -3,7 +3,7 @@
   "info": {
     "description": "Provisioning",
     "title": "provisioning.grafana.app/v1beta1",
-    "version": "13.4.0"
+    "version": "13.4.1"
   },
   "paths": {
     "/apis/provisioning.grafana.app/v1beta1/": {

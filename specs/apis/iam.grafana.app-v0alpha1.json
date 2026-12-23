@@ -3,7 +3,7 @@
   "info": {
     "description": "Identity and Access Management",
     "title": "iam.grafana.app/v0alpha1",
-    "version": "13.4.0"
+    "version": "13.4.1"
   },
   "paths": {
     "/apis/iam.grafana.app/v0alpha1/": {

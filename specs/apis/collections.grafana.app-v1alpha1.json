@@ -3,7 +3,7 @@
   "info": {
     "description": "Grafana collections",
     "title": "collections.grafana.app/v1alpha1",
-    "version": "13.4.0"
+    "version": "13.4.1"
   },
   "paths": {
     "/apis/collections.grafana.app/v1alpha1/": {

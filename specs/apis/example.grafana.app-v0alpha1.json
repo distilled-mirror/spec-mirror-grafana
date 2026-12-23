@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "example.grafana.app/v0alpha1",
-    "version": "13.4.0"
+    "version": "13.4.1"
   },
   "paths": {
     "/apis/example.grafana.app/v0alpha1/": {
